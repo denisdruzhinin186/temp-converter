@@ -1,6 +1,6 @@
 # Конвертер температур
 
-Документация: https://ВАШ_ЛОГИН.github.io/temp-converter/
+Документация: https://denisdruzhinin186.github.io/temp-converter/
 
 ## Запуск
 
