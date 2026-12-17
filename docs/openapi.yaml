@@ -1,0 +1,55 @@
+openapi: 3.0.3
+info:
+  title: Конвертер температур
+  description: Перевод температуры между шкалами Цельсия, Фаренгейта и Кельвина.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+    description: Локальный запуск
+paths:
+  /:
+    get:
+      summary: Информация о сервисе
+      responses:
+        "200":
+          description: Название сервиса и пример запроса
+  /convert:
+    get:
+      summary: Перевести температуру
+      parameters:
+        - name: value
+          in: query
+          required: true
+          schema:
+            type: number
+          example: 100
+        - name: from
+          in: query
+          required: true
+          description: Исходная шкала
+          schema:
+            type: string
+            enum: [C, F, K]
+        - name: to
+          in: query
+          required: true
+          description: Нужная шкала
+          schema:
+            type: string
+            enum: [C, F, K]
+      responses:
+        "200":
+          description: Успешный перевод
+          content:
+            application/json:
+              example:
+                value: 100
+                source: C
+                target: F
+                result: 212
+        "400":
+          description: Неверные параметры
+          content:
+            application/json:
+              example:
+                error: Параметр value должен быть числом
